@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PMO 项目管理控制台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <div>
+            <strong>PMO Control</strong>
+            <small>Online / Excel snapshot</small>
+          </div>
+        </div>
+        <button class="nav active" data-view="program" aria-label="Program Dashboard">
+          <span data-icon="kanban"></span>
+          <span>Program</span>
+        </button>
+        <button class="nav" data-view="dashboard" aria-label="Dashboard">
+          <span data-icon="layout-dashboard"></span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav" data-view="grid" aria-label="Grid">
+          <span data-icon="table"></span>
+          <span>Grid</span>
+        </button>
+        <button class="nav" data-view="timeline" aria-label="Timeline">
+          <span data-icon="git-branch"></span>
+          <span>Timeline</span>
+        </button>
+        <button class="nav" data-view="gantt" aria-label="Gantt">
+          <span data-icon="calendar-range"></span>
+          <span>Gantt</span>
+        </button>
+        <button class="nav" data-view="critical" aria-label="Critical Chain">
+          <span data-icon="route"></span>
+          <span>Critical</span>
+        </button>
+        <button class="nav" data-view="weekly" aria-label="Weekly Review">
+          <span data-icon="clipboard-list"></span>
+          <span>Weekly</span>
+        </button>
+        <button class="nav" data-view="risks" aria-label="Risks">
+          <span data-icon="shield-alert"></span>
+          <span>Risks</span>
+        </button>
+        <button class="nav" data-view="decisions" aria-label="Decisions">
+          <span data-icon="badge-check"></span>
+          <span>Decisions</span>
+        </button>
+        <button class="nav" data-view="assets" aria-label="Assets">
+          <span data-icon="layers"></span>
+          <span>Assets</span>
+        </button>
+        <button class="nav" data-view="history" aria-label="History Compare">
+          <span data-icon="history"></span>
+          <span>History</span>
+        </button>
+      </aside>
+
+      <main class="shell">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Project Workspace</p>
+            <h1 id="projectTitle" title="点击可编辑项目标题">PMO 项目管理控制台</h1>
+          </div>
+          <div class="top-actions">
+            <label class="search">
+              <span data-icon="search"></span>
+              <input id="searchInput" type="search" placeholder="搜索任务、负责人、卡点" />
+            </label>
+            <select id="stageFilter" aria-label="阶段筛选"></select>
+            <select id="statusFilter" aria-label="状态筛选"></select>
+            <select id="groupBySelect" aria-label="分组字段"></select>
+            <button id="refreshBtn" class="reload-btn" title="从 Excel 重新加载">
+              <span data-icon="refresh-cw"></span>
+              <span>Reload Data</span>
+            </button>
+          </div>
+        </header>
+
+        <div id="syncStatus" class="sync-status"></div>
+        <div id="presetBar" class="preset-bar"></div>
+
+        <section class="view active" id="programView"></section>
+        <section class="view" id="dashboardView"></section>
+        <section class="view" id="gridView"></section>
+        <section class="view" id="timelineView"></section>
+        <section class="view" id="ganttView"></section>
+        <section class="view" id="criticalView"></section>
+        <section class="view" id="weeklyView"></section>
+        <section class="view" id="risksView"></section>
+        <section class="view" id="decisionsView"></section>
+        <section class="view" id="assetsView"></section>
+        <section class="view" id="historyView"></section>
+      </main>
+
+      <aside id="drawer" class="drawer" aria-hidden="true">
+        <div class="drawer-head">
+          <div>
+            <p class="eyebrow">Task Detail</p>
+            <h2 id="drawerTitle">任务详情</h2>
+          </div>
+          <button id="drawerClose" class="icon-btn" title="关闭">
+            <span data-icon="x"></span>
+          </button>
+        </div>
+        <div id="drawerBody" class="drawer-body"></div>
+      </aside>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./static-shim.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
